@@ -14,4 +14,6 @@ m = 5 # masa después del quemado [kg]
 K = 1/2 * p * Cd * A # Fuerza de arrastre [N]
 g = 9.81 # gravedad [m/s^2]
 
-print(K)
+U = 3000 # velocidad de eyección [m/s]
+mdot = 0.02 # pérdida de masa [kg/s]
+m0 = 6 # masa inicia [kg]
