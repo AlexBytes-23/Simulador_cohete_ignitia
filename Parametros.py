@@ -17,3 +17,5 @@ g = 9.81 # gravedad [m/s^2]
 U = 3000 # velocidad de eyección [m/s]
 mdot = 0.02 # pérdida de masa [kg/s]
 m0 = 6 # masa inicia [kg]
+
+y0 = 0 # posición inicial [m]
