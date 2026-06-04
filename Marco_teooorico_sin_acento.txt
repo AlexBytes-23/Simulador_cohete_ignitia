@@ -1,0 +1,118 @@
+
+===========================================================================================================
+|                                               MARCÓ TEÓRICO                                             |                                                                                           
+===========================================================================================================
+
+------------------------------------------------------
+|                     OBJETIVO                       |                                             
+------------------------------------------------------
+
+- Predecir la altura máxima a la que puede llegar un cohete, tomando en cuenta distintos parámetros
+brindados por el usuario, así como las fuerzas externas que actúan sobre el sistema. 
+
+------------------------------------------------------
+|                     ECUACIONES                     |                    
+------------------------------------------------------
+
+Para el desarrollo de este programa se tomaron en cuenta las siguientes ecuaciones.
+
+Masa en un tiempo t
+
+    m(t) = m0 - mdot t
+
+        donde:
+        
+        - m es la masa en un tiempo t
+        - m0 es la masa inicial
+        - mdot es el cambio de la masa con respecto al tiempo tomando en cuenta la rapidez
+        - t es el tiempo
+
+Velocidad con respecto al tiempo
+
+    V(t) = ((U mdot)/k) * [1 - (m(t)/m0)^(k/mdot)] + ((g * m(t))/(mdot - k)) * [1 - (m(t)/m0)^((k/mdot) - 1)]
+
+        donde:
+
+        - V(t) corresponde a la velocidad con respecto al tiempo
+        - U es la velocidad de eyección del combustible
+        - mdot es el cambio de la masa con respecto al tiempo tomando en cuenta la rapidez
+        - k es la fuerza de arrastre 
+        - m(t) es la masa en un tiempo t
+        - m0 es la masa inicial
+        - g es la gravedad
+
+Posición y con respecto al tiempo
+
+    y(t) = y_0 + ((U * mdot * t)/k) - [(U * mdot * m0)/(k(k + mdot)) + (g * m0^2)/(mdot^2 - k^2)] * [1 - (1 - (mdot * t)/m0)^((k/mdot) + 1)]
+
+        donde:
+
+        - y(t) es la posición con respecto al tiempo
+        - y_0 es la posición inicial en y
+        - U es la velocidad de eyección del combustible
+        - mdot es el cammbio de la masa con respecto al tiempo tomando en cuenta la rapidez
+        - t es el tiempo
+        - k es la fuerza de arrastre
+        - m0 es la masa inicial
+        - g es la gravedad
+
+Altura máxima
+
+    y_max = y(tq) - (m/(2k)) * ln|(1 + (k * V(t)^2)/(m * g))|
+
+        donde:
+
+        - y_max es la altura máxima
+        - y(tq) la posición de y con respecto al tiempo de quemado
+        - m es la masa
+        - k es la fuerza de arrastre
+        - V(t) es la velocidad con respecto al tiempo
+        - g es la gravedad
+
+------------------------------------------------------
+|                     PARÁMETROS                     |                                                               
+------------------------------------------------------
+
+Para el desarrollo de este programa se tomaron en cuenta los siguientes parámetros.
+
+************************************************
+
+    Tiempo de quemado en segundos
+        tq = 4
+    Altura al final del quemado en metros
+        yq = #
+    Velocidad al final del quemado en m/s
+        vq = #
+
+************************************************
+
+    Masa después del quemado en Kilogramos
+        m = 5
+    Fuerza de arrastre en Newtons
+        k = 1/2 * p * Cd * A
+    Gravedad [m/s^2]
+        g = 9.81    
+
+************************************************
+
+    Densidad del aire [kg / m^3]
+        p = 1.01
+    Coeficiente de arrastre aproximado del cohete
+        Cd = 0.30
+    Diametro del cohete en metros
+        D = 0.25
+    Radio del cohete en metros
+        r = D / 2
+    Área transversal del cohete [m^2]
+        A = (r^2) * pi
+
+************************************************
+
+    Velocidad de eyección en m/s
+        3000
+    Pérdida de masa [kg/s]
+        mdot = 0.02
+    Masa inicial en Kilogramos
+        m0 = 6
+
+************************************************
