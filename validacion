@@ -1,0 +1,66 @@
+from Parametros import tq, K, g
+from Fase_propulsada import masa, condiciones_burnout
+from Riccati import AlturaMaximaRiccati
+
+
+def verificar_estado_inicial():
+    """
+    Verifica que las condiciones al burnout sean físicamente válidas
+    antes de simular la fase libre del vuelo.
+    """
+
+    yq, vq = condiciones_burnout()
+    mq = masa(tq)
+
+    ymax = AlturaMaximaRiccati(mq, vq, yq, g, K)
+
+    print("Verificación del estado inicial para fase libre")
+    print("------------------------------------------------")
+    print(f"tq = {tq:.6f} s")
+    print(f"mq = {mq:.6f} kg")
+    print(f"yq = {yq:.6f} m")
+    print(f"vq = {vq:.6f} m/s")
+    print(f"K = {K:.8f} kg/m")
+    print(f"g = {g:.6f} m/s^2")
+    print(f"ymax Riccati = {ymax:.6f} m")
+    print(f"altura extra = {ymax - yq:.6f} m")
+    print()
+
+    errores = []
+
+    if tq <= 0:
+        errores.append("tq debe ser positivo.")
+
+    if mq <= 0:
+        errores.append("mq debe ser positiva.")
+
+    if yq < 0:
+        errores.append("yq no debería ser negativa al final del quemado.")
+
+    if vq <= 0:
+        errores.append("vq debe ser positiva para que el cohete siga subiendo después del burnout.")
+
+    if K < 0:
+        errores.append("K no puede ser negativa.")
+
+    if g <= 0:
+        errores.append("g debe ser positiva.")
+
+    if ymax <= yq:
+        errores.append("ymax debe ser mayor que yq si vq es positiva.")
+
+    if errores:
+        print("Estado: NO válido")
+        print()
+        print("Problemas encontrados:")
+        for error in errores:
+            print(f"- {error}")
+    else:
+        print("Estado: válido")
+        print()
+        print("Las condiciones al burnout tienen sentido físico.")
+        print("Ya se puede construir la fase libre desde tq.")
+
+
+if __name__ == "__main__":
+    verificar_estado_inicial()
