@@ -1,5 +1,5 @@
 import math
-from Parametros import U, mdot, K, g, m0, tq, y0
+from Parametros import tq, U, mdot, m0, K, g, y0
 
 def masa(t):
     # Calcula la masa del cohete en función del tiempo durante la fase propulsada.
@@ -28,38 +28,31 @@ def velocidad(t):
     return V
 
 def posicion(t):
-    # Calcula la posición vertical del cohete durante la fase propulsada.
+    # Calcula la posición vertical del cohete durante la fase propulsada.
 
-    if K == 0:
-        raise ValueError("K no puede ser cero en esta ecuación.")
-    
-    if mdot == 0:
-        raise ValueError("mdot no puede ser cero.")
-    
-    if mdot == K:
-        raise ValueError("mdot no puede ser igual a K porque mdot - K queda en cero.")
-    
-    if mdot ** 2 == K ** 2:
-        raise ValueError("mdot^2 no puede ser igual a K^2 porque mdot^2 - K^2 queda en cero.")
-    
     base = 1 - (mdot * t) / m0
-    
-    if base <= 0:
-        raise ValueError("La base 1 - mdot * t / m0 debe ser positiva")
-    
-    termino1 = y0
-    
-    termino2 = (U * mdot * t) / K
 
-    coeficiente = ((U * mdot * m0)/(K * (K + mdot)) + (g * m0 *+ 2) / (mdot ** 2 - K **2))
+    if base <= 0:
+        raise ValueError("La base 1 - mdot*t/m0 debe ser positiva.")
+
+    termino_1 = y0
+
+    termino_2 = (U * mdot * t) / K
+
+    coeficiente = (
+        (U * mdot * m0) / (K * (K + mdot))
+        + (g * m0**2) / (mdot**2 - K**2)
+    )
 
     potencia = K / mdot + 1
 
-    termino3 = coeficiente * (1 - base ** potencia)
+    termino_3 = coeficiente * (1 - base**potencia)
 
-    termino4 = (g / (mdot - K)) * (m0 * t - (mdot * t ** 2) / 2)
+    termino_4 = (g / (mdot - K)) * (
+        m0 * t - (mdot * t**2) / 2
+    )
 
-    y = termino1 + termino2 - termino3 + termino4
+    y = termino_1 + termino_2 - termino_3 + termino_4
 
     return y
 
@@ -74,6 +67,6 @@ def condiciones_burnout():
 
     return yq, vq
 
-vq = velocidad(tq)
-yq = posicion(tq)
 mq = masa(tq)
+yq = posicion(tq)
+vq = velocidad(tq)
