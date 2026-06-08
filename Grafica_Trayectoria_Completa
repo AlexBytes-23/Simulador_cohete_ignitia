@@ -1,0 +1,117 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+from Parametros import tq
+from Fase_propulsada import posicion, velocidad, yq, vq, mq
+from Fase_libre import simular_fase_libre
+
+
+# -----------------------------
+# 1. Fase propulsada
+# -----------------------------
+
+tiempos_propulsada = np.linspace(0, tq, 300)
+
+posiciones_propulsada = [posicion(t) for t in tiempos_propulsada]
+velocidades_propulsada = [velocidad(t) for t in tiempos_propulsada]
+
+
+# -----------------------------
+# 2. Fase libre
+# -----------------------------
+
+dt = 0.001
+
+tiempos_libre, posiciones_libre, velocidades_libre = simular_fase_libre(
+    t_inicial=tq,
+    y_inicial=yq,
+    v_inicial=vq,
+    mq=mq,
+    dt=dt
+)
+
+
+# -----------------------------
+# 3. Unir ambas fases
+# -----------------------------
+# Quitamos el primer punto de fase libre porque ya es tq,
+# y tq ya está incluido al final de la fase propulsada.
+
+tiempos_totales = list(tiempos_propulsada) + tiempos_libre[1:]
+posiciones_totales = posiciones_propulsada + posiciones_libre[1:]
+velocidades_totales = velocidades_propulsada + velocidades_libre[1:]
+
+
+# -----------------------------
+# 4. Datos importantes
+# -----------------------------
+
+altura_maxima = max(posiciones_totales)
+indice_apogeo = posiciones_totales.index(altura_maxima)
+
+t_apogeo = tiempos_totales[indice_apogeo]
+v_apogeo = velocidades_totales[indice_apogeo]
+
+t_suelo = tiempos_totales[-1]
+y_suelo = posiciones_totales[-1]
+v_suelo = velocidades_totales[-1]
+
+
+print("Resumen de trayectoria completa")
+print("--------------------------------")
+print(f"Burnout:")
+print(f"tq = {tq:.6f} s")
+print(f"yq = {yq:.6f} m")
+print(f"vq = {vq:.6f} m/s")
+print()
+print("Apogeo:")
+print(f"t_apogeo = {t_apogeo:.6f} s")
+print(f"ymax = {altura_maxima:.6f} m")
+print(f"v_apogeo = {v_apogeo:.6f} m/s")
+print()
+print("Impacto:")
+print(f"t_suelo = {t_suelo:.6f} s")
+print(f"y_suelo = {y_suelo:.6f} m")
+print(f"v_suelo = {v_suelo:.6f} m/s")
+
+
+# -----------------------------
+# 5. Gráfica de posición
+# -----------------------------
+
+plt.figure(figsize=(8, 5))
+
+plt.plot(tiempos_totales, posiciones_totales, label="Trayectoria completa")
+
+plt.scatter([tq], [yq], label="Burnout")
+plt.scatter([t_apogeo], [altura_maxima], label="Apogeo")
+plt.scatter([t_suelo], [y_suelo], label="Impacto")
+
+plt.xlabel("Tiempo [s]")
+plt.ylabel("Posición vertical [m]")
+plt.title("Posición del cohete vs tiempo")
+plt.grid(True)
+plt.legend()
+plt.tight_layout()
+plt.show()
+
+
+# -----------------------------
+# 6. Gráfica de velocidad
+# -----------------------------
+
+plt.figure(figsize=(8, 5))
+
+plt.plot(tiempos_totales, velocidades_totales, label="Velocidad completa")
+
+plt.scatter([tq], [vq], label="Burnout")
+plt.scatter([t_apogeo], [v_apogeo], label="Apogeo")
+plt.scatter([t_suelo], [v_suelo], label="Impacto")
+
+plt.xlabel("Tiempo [s]")
+plt.ylabel("Velocidad vertical [m/s]")
+plt.title("Velocidad del cohete vs tiempo")
+plt.grid(True)
+plt.legend()
+plt.tight_layout()
+plt.show()
