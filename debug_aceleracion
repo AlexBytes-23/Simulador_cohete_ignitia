@@ -1,0 +1,32 @@
+from Parametros import (
+    K,
+    K_paracaidas,
+    K_descenso,
+    A,
+    A_paracaidas,
+    D,
+    D_paracaidas,
+    Cd,
+    Cd_paracaidas,
+    p,
+)
+
+
+print("Debug de parámetros del paracaídas")
+print("-----------------------------------")
+print(f"Densidad del aire p = {p:.6f} kg/m^3")
+print()
+print("Cohete:")
+print(f"D = {D:.6f} m")
+print(f"A = {A:.6f} m^2")
+print(f"Cd = {Cd:.6f}")
+print(f"K_cohete = {K:.6f} kg/m")
+print()
+print("Paracaídas:")
+print(f"D_paracaidas = {D_paracaidas:.6f} m")
+print(f"A_paracaidas = {A_paracaidas:.6f} m^2")
+print(f"Cd_paracaidas = {Cd_paracaidas:.6f}")
+print(f"K_paracaidas = {K_paracaidas:.6f} kg/m")
+print()
+print("Descenso:")
+print(f"K_descenso = {K_descenso:.6f} kg/m")
