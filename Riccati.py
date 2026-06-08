@@ -25,7 +25,7 @@ def AlturaMaximaRiccati(mq, vq, yq, g, K):
 
     delta_y = (mq / (2 * K)) * math.log(1 + (K * vq**2) / (mq * g))
 
-    ymax = yq - delta_y
+    ymax = yq + delta_y
 
     return ymax
 
