@@ -1,23 +1,27 @@
 import math
 
-tq = 4  # tiempo de quemado [s]
+# Iacanga, Brazil
 
-p = 1.01  # densidad del aire en GDL [kg/m^3]
+# Constantes físicas / ambiente
+p = 1.17     # densidad del aire en GDL [kg/m^3]
+g = 9.81     # gravedad [m/s^2]
 
 # Parámetros del cohete
-Cd = 0.30  # coeficiente de arrastre del cohete [-]
-D = 0.25  # diámetro del cohete [m]
+Cd = 0.50    # coeficiente de arrastre del cohete [-]
+D = 0.0889     # diámetro del cohete [m]
 r = D / 2
 A = math.pi * r**2
 K = 0.5 * p * Cd * A
 
 # Parámetros de masa y propulsión
-m = 5      # masa después del quemado [kg]
-g = 9.81   # gravedad [m/s^2]
-U = 3000   # velocidad de eyección [m/s]
-mdot = 0.02  # pérdida de masa [kg/s]
-m0 = 6     # masa inicial [kg]
-y0 = 0     # posición inicial [m]
+tq = 1.2       # tiempo de quemado [s]
+m0 = 7.3735    # masa inicial [kg]
+mdot = 0.9865  # pérdida de masa [kg/s]
+m = 6.3545     # masa después del quemado [kg]
+U = 1368       # velocidad efectiva de eyección [m/s]
+
+# Condición inicial
+y0 = 0       # posición inicial [m]
 
 # Parámetros del paracaídas
 Cd_paracaidas = 1.5
