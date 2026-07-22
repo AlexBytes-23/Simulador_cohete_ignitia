@@ -1,32 +1,43 @@
-from Parametros import (
-    K,
-    K_paracaidas,
-    K_descenso,
-    A,
-    A_paracaidas,
-    D,
-    D_paracaidas,
-    Cd,
-    Cd_paracaidas,
-    p,
+from Parametros import tq, K, g
+from Fase_propulsada import yq, vq, mq
+from Fase_libre import simular_hasta_apogeo
+from Riccati import AlturaMaximaRiccati
+
+
+dt = 0.001
+
+tiempos, posiciones, velocidades = simular_hasta_apogeo(
+    t_inicial=tq,
+    y_inicial=yq,
+    v_inicial=vq,
+    mq=mq,
+    dt=dt,
+    K_actual=K
 )
 
+t_apogeo = tiempos[-1]
+y_apogeo = posiciones[-1]
+v_apogeo = velocidades[-1]
 
-print("Debug de parámetros del paracaídas")
-print("-----------------------------------")
-print(f"Densidad del aire p = {p:.6f} kg/m^3")
+ymax_riccati = AlturaMaximaRiccati(mq, vq, yq, g, K)
+
+print("Debug de subida hasta apogeo")
+print("----------------------------")
+print(f"dt = {dt:.6f} s")
 print()
-print("Cohete:")
-print(f"D = {D:.6f} m")
-print(f"A = {A:.6f} m^2")
-print(f"Cd = {Cd:.6f}")
-print(f"K_cohete = {K:.6f} kg/m")
+print("Estado inicial:")
+print(f"tq = {tq:.6f} s")
+print(f"yq = {yq:.6f} m")
+print(f"vq = {vq:.6f} m/s")
+print(f"mq = {mq:.6f} kg")
 print()
-print("Paracaídas:")
-print(f"D_paracaidas = {D_paracaidas:.6f} m")
-print(f"A_paracaidas = {A_paracaidas:.6f} m^2")
-print(f"Cd_paracaidas = {Cd_paracaidas:.6f}")
-print(f"K_paracaidas = {K_paracaidas:.6f} kg/m")
+print("Apogeo numérico:")
+print(f"t_apogeo = {t_apogeo:.6f} s")
+print(f"y_apogeo = {y_apogeo:.6f} m")
+print(f"v_apogeo = {v_apogeo:.6f} m/s")
 print()
-print("Descenso:")
-print(f"K_descenso = {K_descenso:.6f} kg/m")
+print("Comparación con Riccati:")
+print(f"ymax_riccati = {ymax_riccati:.6f} m")
+print(f"diferencia = {abs(ymax_riccati - y_apogeo):.8f} m")
+print()
+print(f"Número de puntos = {len(tiempos)}")
