@@ -2,15 +2,7 @@ from Parametros import g, K
 
 
 def aceleracion_libre(v, mq, K_actual=K):
-    """
-    Calcula la aceleración del cohete durante la fase libre.
-
-    La misma función sirve para:
-    - subida sin paracaídas, usando K_actual = K
-    - bajada con paracaídas, usando K_actual = K_descenso
-
-    a(v) = -g - (K_actual/mq) * v * abs(v)
-    """
+    # Calcula la aceleración del cohete durante la fase libre
 
     if mq <= 0:
         raise ValueError("La masa al burnout debe ser positiva.")
@@ -24,12 +16,6 @@ def aceleracion_libre(v, mq, K_actual=K):
     return -g - (K_actual / mq) * v * abs(v)
 
 def derivadas_estado(y, v, mq, K_actual=K):
-    """
-    Calcula las derivadas del estado durante la fase libre.
-
-    dy/dt = v
-    dv/dt = a(v)
-    """
 
     dy_dt = v
     dv_dt = aceleracion_libre(v, mq, K_actual)
@@ -37,9 +23,7 @@ def derivadas_estado(y, v, mq, K_actual=K):
     return dy_dt, dv_dt
 
 def paso_rk4(y, v, dt, mq, K_actual=K):
-    """
-    Avanza el estado del cohete un intervalo dt usando Runge-Kutta de cuarto orden.
-    """
+    # Avanza el estado del cohete un intervalo dt usando Runge-Kutta de cuarto orden.
 
     if dt <= 0:
         raise ValueError("dt debe ser positivo.")
@@ -82,20 +66,7 @@ def paso_rk4(y, v, dt, mq, K_actual=K):
     return y_nueva, v_nueva
 
 def simular_hasta_apogeo(t_inicial, y_inicial, v_inicial, mq, dt=0.001, K_actual=K):
-    """
-    Simula la fase libre de subida desde el burnout hasta el apogeo.
-
-    Durante esta fase:
-    - no hay empuje
-    - no hay paracaídas
-    - se usa el arrastre normal del cohete
-
-    La simulación se detiene cuando la velocidad cruza de positiva a negativa.
-    En ese punto se interpola para estimar el instante donde v = 0.
-
-    Retorna:
-    tiempos, posiciones, velocidades
-    """
+    # Simula la fase libre de subida desde el burnout hasta el apogeo.
 
     if dt <= 0:
         raise ValueError("dt debe ser positivo.")
@@ -141,25 +112,7 @@ def simular_hasta_apogeo(t_inicial, y_inicial, v_inicial, mq, dt=0.001, K_actual
     return tiempos, posiciones, velocidades
 
 def simular_fase_libre(t_inicial, y_inicial, v_inicial, mq, dt=0.001, t_max=60):
-    """
-    Simula la fase libre del cohete después del burnout.
-
-    La fase libre empieza en:
-    t = t_inicial
-    y = y_inicial
-    v = v_inicial
-
-    y termina cuando el cohete toca el suelo, es decir:
-    y <= 0
-
-    Parámetros:
-    t_inicial: tiempo inicial de fase libre [s]
-    y_inicial: posición inicial [m]
-    v_inicial: velocidad inicial [m/s]
-    mq: masa al burnout [kg]
-    dt: paso de tiempo [s]
-    t_max: tiempo máximo de seguridad [s]
-    """
+    # Simula la fase libre del cohete después del burnout.
 
     if dt <= 0:
         raise ValueError("dt debe ser positivo.")
